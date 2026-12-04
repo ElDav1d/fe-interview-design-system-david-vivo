@@ -13,8 +13,6 @@ export interface TabsProviderProps {
   groupId?: string;
 }
 
-// Re-export hooks for convenience
-export { useTabs, useTabsContext } from "./useTabsContext";
 // Re-export types for convenience
 export type { TabsContextValue, TabVariant } from "./useTabsContext";
 
