@@ -50,7 +50,7 @@ export interface TabsGroupProps {
   as?: ElementType;
   children: ReactNode;
   className?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const validateChildren = (children: ReactNode): void => {
