@@ -43,11 +43,11 @@ const meta: Meta<typeof TabsGroup> = {
     },
     as: {
       control: "select",
-      options: ["div", "section", "article", "aside", "main", "nav"],
+      options: ["div", "section", "article", "aside", "main"],
       description: "Container element to render as",
       table: {
         type: {
-          summary: '"div" | "section" | "article" | "aside" | "main" | "nav"',
+          summary: '"div" | "section" | "article" | "aside" | "main"',
         },
         defaultValue: { summary: "'div'" },
       },
@@ -458,7 +458,7 @@ export const AsSemanticElement: Story = {
   args: {
     variant: "underline",
     defaultActiveTab: "products",
-    as: "nav",
+    as: "section",
   },
   render: (args) => (
     <div className="tabsgroup-story-wrapper">
@@ -475,7 +475,7 @@ export const AsSemanticElement: Story = {
             <h3>Home</h3>
             <p>
               Welcome to our website. This TabsGroup is rendered as a
-              &lt;nav&gt; element for semantic HTML.
+              &lt;section&gt; element for semantic HTML.
             </p>
             <p>
               Using the <code>as</code> prop allows you to choose the
@@ -527,7 +527,7 @@ export const AsSemanticElement: Story = {
     docs: {
       description: {
         story:
-          "Use the as prop to render TabsGroup as different HTML elements (section, nav, etc.) for semantic HTML structure.",
+          "Use the as prop to render TabsGroup as different HTML elements (section, article, aside or main) for semantic HTML structure.",
       },
     },
   },

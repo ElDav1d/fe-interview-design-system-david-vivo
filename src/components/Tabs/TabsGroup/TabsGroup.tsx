@@ -43,8 +43,7 @@ import TabPanel from "../TabPanel/TabPanel";
  */
 
 /** Containers a tabs group can render as: flow and sectioning elements only. */
-export type TabsGroupElement =
-  "div" | "section" | "article" | "aside" | "main" | "nav";
+export type TabsGroupElement = "div" | "section" | "article" | "aside" | "main";
 
 export interface TabsGroupProps
   extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
