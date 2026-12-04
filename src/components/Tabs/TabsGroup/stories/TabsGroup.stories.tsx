@@ -43,10 +43,12 @@ const meta: Meta<typeof TabsGroup> = {
     },
     as: {
       control: "select",
-      options: ["div", "section", "nav"],
-      description: "HTML element to render as",
+      options: ["div", "section", "article", "aside", "main", "nav"],
+      description: "Container element to render as",
       table: {
-        type: { summary: "ElementType" },
+        type: {
+          summary: '"div" | "section" | "article" | "aside" | "main" | "nav"',
+        },
         defaultValue: { summary: "'div'" },
       },
     },
