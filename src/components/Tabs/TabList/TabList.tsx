@@ -28,7 +28,7 @@ import "./TabList.scss";
  * @param children - Only Tab components or text nodes are allowed.
  */
 
-export interface TabListProps extends HTMLAttributes<HTMLDivElement> {}
+export type TabListProps = HTMLAttributes<HTMLDivElement>;
 
 const TabList = ({ className = "", children, ...rest }: TabListProps) => {
   const tablistRef = useRef<HTMLDivElement>(null);

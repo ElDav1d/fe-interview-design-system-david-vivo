@@ -32,7 +32,7 @@ export const validateChildren = (children: ReactNode): void => {
  * @param childType - The function component type
  * @returns The function's name or "Unknown" if not available
  */
-const getComponentName = (childType: Function): string => {
+const getComponentName = (childType: { name: string }): string => {
   if (childType.name) {
     return childType.name;
   }
