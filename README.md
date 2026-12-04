@@ -1,8 +1,10 @@
 # Frontend Interview - Design System
 
-Hey 👋
+Hey,
 
-This is my solution to the home test.
+This is my solution to a take-home test from a 2025 selection process.
+
+The Storybook is published at https://eldav1d.github.io/fe-interview-design-system-david-vivo/
 
 It meets the requirements asserted in Introduction.mdx with an implementation based on my experience and knowledge, with a quality oriented approach in mind in order to reach production code as much as a home test permits.
 
@@ -25,10 +27,6 @@ pnpm dev
 # Run Storybook (http://localhost:6006)
 pnpm storybook
 ```
-
-## Figma file
-
-The figma file of the home test is available [here](https://www.figma.com/design/OclakAGLSXDoMKLFvwLNMP/%F0%9F%92%BB-Design-System-Home-Test---Tabs-Component?node-id=0-1&t=4pG7NN6HKxgxroDz-1).
 
 ## Usage
 
@@ -62,8 +60,6 @@ import type { TabVariant, BadgeVariant, TabProps } from "./components/Tabs";
 ```
 
 ## Fake Design Tokens Pipeline
-
-> "(...)The design is created in Figma, with foundations built in SASS through internal Design Tokens(...)"
 
 To simulate a real-world Design System workflow, this project includes a **fake design tokens pipeline**. This pipeline consumes a local `design-tokens.json` file and generates a `variables.css` file containing CSS custom properties.
 
@@ -178,29 +174,29 @@ Is this **over-engineering**? Absolutely **yes**.
 
 ## Final Project Status & Acceptance Criteria
 
-### ✅ All Acceptance Criteria Completed (100%)
+### Acceptance Criteria
 
-This project successfully delivers all requirements specified in the technical challenge:
+This project delivers the requirements specified in the test:
 
 #### 1. **Tabs Component with Variants**
 
-- ✅ **Pill variant** fully implemented with rounded borders and background states
-- ✅ **Underline variant** fully implemented with bottom border indicator
-- ✅ Both variants work seamlessly across all Tab components (Tab, TabList, TabsGroup)
-- ✅ Variant switching is inherited through React Context for consistency
+- **Pill variant** fully implemented with rounded borders and background states
+- **Underline variant** fully implemented with bottom border indicator
+- Both variants work across all Tab components (Tab, TabList, TabsGroup)
+- Variant switching is inherited through React Context for consistency
 
 #### 2. **Badge Component Implementation**
 
-- ✅ Badge implemented as an **independent, reusable component**
-- ✅ Integrated with Tab using the **composition pattern (children prop)**, ensuring a clean and flexible API
-- ✅ Badge can be used standalone or inside any component, not just Tab
+- Badge implemented as an **independent, reusable component**
+- Integrated with Tab using the **composition pattern (children prop)**, ensuring a clean and flexible API
+- Badge can be used standalone or inside any component, not just Tab
 
 #### 3. **Badge Variants**
 
-- ✅ **Neutral variant** (default) for general information
-- ✅ **Positive variant** for success states and confirmations
-- ✅ **Negative variant** for errors, warnings, and critical notifications
-- ✅ All variants include proper semantic colors and accessibility contrast ratios
+- **Neutral variant** (default) for general information
+- **Positive variant** for success states and confirmations
+- **Negative variant** for errors, warnings, and critical notifications
+- Each variant has its own semantic colors
 
 ### Test-Driven Development (TDD) Commitment
 
@@ -209,11 +205,11 @@ The entire project was built following **strict TDD methodology** (Red → Green
 - Tests written **before** implementation in every feature
 - Comprehensive coverage includes:
   - Component rendering and props
-  - Keyboard navigation (Arrow keys, Home/End, Tab, Enter/Space)
+  - Keyboard navigation (Arrow keys, Home/End)
   - ARIA roles and attributes
   - Context API state management
   - Controlled and uncontrolled modes
-  - Accessibility features (focus management, screen reader support)
+  - Focus management (roving tabindex)
 
 ### Clean Component API Design
 
@@ -323,27 +319,29 @@ All styles are written in **pure SASS** without external CSS frameworks:
 
 #### 2. **Accessibility Implementation**
 
-The component implements **WCAG 2.1 AA compliance** with careful attention to keyboard navigation and screen reader support:
+The component follows the [WAI-ARIA Authoring Practices tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). It does not claim WCAG conformance, which has not been audited.
 
 **Focus Management:**
 
+- Roving tabindex: the selected tab has `tabIndex={0}` and the rest `-1`, so the tab list is a single Tab stop
+- Arrow keys, Home and End move focus between tabs (wrapping at both ends) without changing the selection
+- The visible `tabpanel` is focusable (`tabIndex={0}`) and hidden panels use the `hidden` attribute and `tabIndex={-1}`
+
 **ARIA Roles and Attributes:**
 
-- `role="tablist"` on TabList (announces "tab list" to screen readers)
-- `role="tab"` on Tab (announces "tab" with label and selected state)
-- `role="tabpanel"` on TabPanel (announces "tab panel" with associated content)
-- `aria-selected="true|false"` indicates active tab
-- `aria-controls` links tab to its panel (e.g., `tab-home` → `panel-home`)
-- `aria-labelledby` links panel back to its tab for context
-- `aria-live="polite"` on Badge for dynamic content changes
+- `role="tablist"` on TabList, with `aria-orientation="horizontal"`
+- `role="tab"` on Tab, rendered as a `button`
+- `role="tabpanel"` on TabPanel
+- `aria-selected="true|false"` indicates the active tab
+- `aria-controls` links each tab to its panel, and `aria-labelledby` links the panel back to its tab. Ids include a per-group prefix, so several TabsGroup instances can share the same tab values
+- Badge forwards extra props, so a consumer can set `role` or `aria-live` on it (see `Badge.test.tsx`)
 
 **Keyboard Navigation:**
 
 - **Tab:** Focus into/out of tab list
-- **Arrow Left/Right:** Navigate between tabs
-- **Home/End:** Jump to first/last tab
-- **Enter/Space:** Activate focused tab
-- **Roving tabindex:** Only one tab is focusable at a time (`tabIndex={0}` on active, `tabIndex={-1}` on others)
+- **Arrow Left/Right:** Move focus between tabs (wraps around)
+- **Home/End:** Move focus to the first/last tab
+- **Enter/Space:** Activate the focused tab (native `button` behavior)
 
 #### 3. **Developer Experience (DX)**
 
@@ -376,7 +374,7 @@ Comprehensive **Storybook stories** demonstrate all features and use cases:
 
 This component has been audited using VoiceOver on macOS, which is the native screen reader for Apple devices and known for its strict interpretation of ARIA roles and semantic structure.
 
-While I do not have access to a Windows environment, VoiceOver provides a reliable baseline for accessibility compliance. The component has been tested for:
+While I do not have access to a Windows environment, VoiceOver provides a baseline for screen reader behavior. The component has been tested for:
 
 - Correct use of ARIA roles (`tablist`, `tab`, `tabpanel`)
 - Proper keyboard navigation (Arrow keys, Home/End, Enter/Space)
@@ -385,4 +383,4 @@ While I do not have access to a Windows environment, VoiceOver provides a reliab
 - Visibility toggling using `hidden` attributes
 - Screen reader announcements and navigation flow
 
-These practices align with the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) and are expected to behave consistently across major screen readers, including NVDA and JAWS on Windows.
+These practices follow the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). I have not tested NVDA or JAWS.
