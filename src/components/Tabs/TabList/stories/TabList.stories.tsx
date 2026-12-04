@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import TabList from "../TabList";
 import Tab from "../../Tab/Tab";
 import "./TabList.stories.scss";
