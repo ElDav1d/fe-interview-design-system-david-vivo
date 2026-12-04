@@ -34,7 +34,7 @@ const formatTokenName = (name: string): string => {
   return name.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 };
 
-const validateTokens = (tokens: any): tokens is Tokens => {
+const validateTokens = (tokens: unknown): tokens is Tokens => {
   if (typeof tokens !== "object" || tokens === null) {
     return false;
   }
@@ -42,7 +42,7 @@ const validateTokens = (tokens: any): tokens is Tokens => {
     if (typeof group !== "object" || group === null) {
       throw new Error(`Invalid token group '${groupName}': must be an object`);
     }
-    for (const [tokenName, token] of Object.entries(group as any)) {
+    for (const [tokenName, token] of Object.entries(group as Record<string, unknown>)) {
       if (!validateToken(token)) {
         throw new Error(
           `Invalid token '${groupName}.${tokenName}': must be an object with a 'value' string property`
@@ -53,7 +53,7 @@ const validateTokens = (tokens: any): tokens is Tokens => {
   return true;
 };
 
-const validateToken = (token: any): token is { value: string } => {
+const validateToken = (token: unknown): token is { value: string } => {
   if (typeof token !== "object" || token === null) {
     return false;
   }
@@ -62,7 +62,7 @@ const validateToken = (token: any): token is { value: string } => {
   }
   for (const key of Object.keys(token)) {
     if (key !== "value") {
-      if (typeof token[key] !== "string") {
+      if (typeof (token as Record<string, unknown>)[key] !== "string") {
         return false;
       }
     }

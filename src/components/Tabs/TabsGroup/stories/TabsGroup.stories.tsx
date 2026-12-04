@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import TabsGroup from "../TabsGroup";
 import TabList from "../../TabList/TabList";
@@ -58,7 +58,6 @@ export default meta;
 type Story = StoryObj<typeof TabsGroup>;
 
 export const PillVariant: Story = {
-  name: "Pill Variant",
   args: {
     variant: "pill",
     defaultActiveTab: "emails",
@@ -121,7 +120,6 @@ export const PillVariant: Story = {
 };
 
 export const UnderlineVariant: Story = {
-  name: "Underline Variant",
   args: {
     variant: "underline",
     defaultActiveTab: "dashboard",
@@ -208,7 +206,6 @@ export const UnderlineVariant: Story = {
 };
 
 export const ControlledMode: Story = {
-  name: "Controlled Mode",
   render: function ControlledExample() {
     const [activeTab, setActiveTab] = useState("inbox");
 
@@ -329,7 +326,6 @@ export const WithCustomClassName: Story = {
 };
 
 export const WithBadges: Story = {
-  name: "With Badges",
   args: {
     variant: "pill",
     defaultActiveTab: "notifications",
@@ -457,7 +453,6 @@ export const WithBadges: Story = {
 };
 
 export const AsSemanticElement: Story = {
-  name: "As Semantic Element",
   args: {
     variant: "underline",
     defaultActiveTab: "products",
@@ -537,7 +532,6 @@ export const AsSemanticElement: Story = {
 };
 
 export const CompleteExample: Story = {
-  name: "Complete Example",
   args: {
     variant: "pill",
     defaultActiveTab: "profile",

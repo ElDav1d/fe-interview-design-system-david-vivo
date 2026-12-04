@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import Tab from "../Tab";
 import TabsGroup from "../../TabsGroup/TabsGroup";
 import Badge from "../../../Badge/Badge";

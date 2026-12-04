@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import TabList from "../TabList";
 import Tab from "../../Tab/Tab";
 import "./TabList.stories.scss";
@@ -44,7 +44,6 @@ export const Default: Story = {
 };
 
 export const WithUnderlineTabs: Story = {
-  name: "With Underline Tabs",
   render: (args) => (
     <TabList {...args}>
       <Tab
@@ -68,7 +67,6 @@ export const WithUnderlineTabs: Story = {
 };
 
 export const WithCustomStyles: Story = {
-  name: "With Custom Styles",
   args: {
     className: "custom-tablist",
   },

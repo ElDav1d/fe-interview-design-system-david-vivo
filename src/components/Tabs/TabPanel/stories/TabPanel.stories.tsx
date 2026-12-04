@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import TabPanel from "../TabPanel";
 import TabsGroup from "../../TabsGroup/TabsGroup";
 import "./TabPanel.stories.scss";

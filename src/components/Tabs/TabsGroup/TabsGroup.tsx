@@ -2,6 +2,7 @@ import {
   ReactNode,
   useEffect,
   ElementType,
+  HTMLAttributes,
   Children,
   isValidElement,
   useId,
@@ -42,7 +43,8 @@ import TabPanel from "../TabPanel/TabPanel";
  * @param rest - Additional HTML attributes for the container.
  */
 
-export interface TabsGroupProps {
+export interface TabsGroupProps
+  extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
   variant?: TabVariant;
   defaultActiveTab?: string;
   value?: string;
@@ -50,7 +52,7 @@ export interface TabsGroupProps {
   as?: ElementType;
   children: ReactNode;
   className?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const validateChildren = (children: ReactNode): void => {

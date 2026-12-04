@@ -1,4 +1,4 @@
-import { useState, useMemo, ReactNode } from "react";
+import { useState, useMemo, useCallback, ReactNode } from "react";
 import { TabsContext, TabVariant, TabsContextValue } from "./useTabsContext";
 
 /**
@@ -13,8 +13,6 @@ export interface TabsProviderProps {
   groupId?: string;
 }
 
-// Re-export hooks for convenience
-export { useTabs, useTabsContext } from "./useTabsContext";
 // Re-export types for convenience
 export type { TabsContextValue, TabVariant } from "./useTabsContext";
 
@@ -43,15 +41,18 @@ export const TabsProvider = ({
   const isControlled = value !== undefined;
   const activeTab = isControlled ? value : internalActiveTab;
 
-  const handleSetActiveTab = (newValue: string) => {
-    if (!isControlled) {
-      setInternalActiveTab(newValue);
-    }
+  const handleSetActiveTab = useCallback(
+    (newValue: string) => {
+      if (!isControlled) {
+        setInternalActiveTab(newValue);
+      }
 
-    if (onChange) {
-      onChange(newValue);
-    }
-  };
+      if (onChange) {
+        onChange(newValue);
+      }
+    },
+    [isControlled, onChange]
+  );
 
   const contextValue = useMemo<TabsContextValue>(
     () => ({
@@ -60,7 +61,7 @@ export const TabsProvider = ({
       setActiveTab: handleSetActiveTab,
       groupId,
     }),
-    [variant, activeTab, isControlled, onChange, groupId]
+    [variant, activeTab, handleSetActiveTab, groupId]
   );
 
   return (

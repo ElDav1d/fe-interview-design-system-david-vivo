@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import Badge from "../Badge";
 
 const meta: Meta<typeof Badge> = {
@@ -33,7 +33,6 @@ export default meta;
 type Story = StoryObj<typeof Badge>;
 
 export const Default: Story = {
-  name: "Default",
   args: {
     children: "Badge",
   },
@@ -48,7 +47,6 @@ export const Default: Story = {
 };
 
 export const WithDynamicContent: Story = {
-  name: "With Dynamic Content",
   args: {
     variant: "negative",
     children: "99+",
@@ -64,7 +62,6 @@ export const WithDynamicContent: Story = {
 };
 
 export const AllVariants: Story = {
-  name: "All Variants",
   render: () => (
     <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
       <Badge variant="neutral">Neutral</Badge>
