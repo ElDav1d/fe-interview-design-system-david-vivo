@@ -2,7 +2,7 @@ import {
   ReactNode,
   useEffect,
   ElementType,
-  HTMLAttributes,
+  ComponentPropsWithoutRef,
   Children,
   isValidElement,
   useId,
@@ -43,17 +43,19 @@ import TabPanel from "../TabPanel/TabPanel";
  * @param rest - Additional HTML attributes for the container.
  */
 
-export interface TabsGroupProps
-  extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
+interface TabsGroupOwnProps<C extends ElementType> {
   variant?: TabVariant;
   defaultActiveTab?: string;
   value?: string;
   onChange?: (value: string) => void;
-  as?: ElementType;
+  as?: C;
   children: ReactNode;
   className?: string;
-  [key: string]: unknown;
 }
+
+export type TabsGroupProps<C extends ElementType = "div"> =
+  TabsGroupOwnProps<C> &
+    Omit<ComponentPropsWithoutRef<C>, keyof TabsGroupOwnProps<C>>;
 
 const validateChildren = (children: ReactNode): void => {
   Children.forEach(children, (child) => {
@@ -84,16 +86,17 @@ const validateChildren = (children: ReactNode): void => {
   });
 };
 
-const TabsGroup = ({
+const TabsGroup = <C extends ElementType = "div">({
   variant = "pill",
   defaultActiveTab = "",
   value,
   onChange,
-  as: Component = "div",
+  as,
   children,
   className = "",
   ...rest
-}: TabsGroupProps) => {
+}: TabsGroupProps<C>) => {
+  const Component: ElementType = as ?? "div";
   useEffect(() => {
     validateChildren(children);
   }, [children]);
