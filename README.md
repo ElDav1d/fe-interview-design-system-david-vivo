@@ -12,20 +12,20 @@ It meets the requirements asserted in Introduction.mdx with an implementation ba
 
 ```bash
 # Install dependencies
-# This project use `pnpm` as package manager, but you can use also `npm` or `yarn`.
-pnpm install
+# This project uses `npm` as its package manager.
+npm install
 
 # Run tests
-pnpm test
+npm test
 
 # Generate variables.css from design-tokens.json
-pnpm build-tokens
+npm run build-tokens
 
 # Run the development server (http://localhost:5173)
-pnpm dev
+npm run dev
 
 # Run Storybook (http://localhost:6006)
-pnpm storybook
+npm run storybook
 ```
 
 ## Usage
@@ -115,16 +115,16 @@ Invalid token 'color.background': must be an object with a 'value' string proper
 
 ```bash
 # Generate variables.css from design-tokens.json
-pnpm build-tokens
+npm run build-tokens
 
 # Start the project (automatically builds tokens)
-pnpm dev
+npm run dev
 
 # Start Storybook (automatically builds tokens)
-pnpm storybook
+npm run storybook
 ```
 
-> **Note:** The token build process runs automatically when you start the development server (`pnpm dev`) or Storybook (`pnpm storybook`). You only need to run `pnpm build-tokens` manually if you want to regenerate the CSS variables without starting a development server.
+> **Note:** The token build process runs automatically when you start the development server (`npm run dev`) or Storybook (`npm run storybook`). You only need to run `npm run build-tokens` manually if you want to regenerate the CSS variables without starting a development server.
 
 ### Example
 
