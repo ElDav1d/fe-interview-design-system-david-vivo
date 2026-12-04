@@ -1,7 +1,6 @@
 import {
   ReactNode,
   useEffect,
-  ElementType,
   HTMLAttributes,
   Children,
   isValidElement,
@@ -43,16 +42,18 @@ import TabPanel from "../TabPanel/TabPanel";
  * @param rest - Additional HTML attributes for the container.
  */
 
+/** Containers a tabs group can render as: flow and sectioning elements only. */
+export type TabsGroupElement = "div" | "section" | "article" | "aside" | "main";
+
 export interface TabsGroupProps
   extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
   variant?: TabVariant;
   defaultActiveTab?: string;
   value?: string;
   onChange?: (value: string) => void;
-  as?: ElementType;
+  as?: TabsGroupElement;
   children: ReactNode;
   className?: string;
-  [key: string]: unknown;
 }
 
 const validateChildren = (children: ReactNode): void => {

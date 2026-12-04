@@ -191,17 +191,17 @@ it("renders as custom element when as prop is provided", () => {
   expect(container.tagName).toBe("SECTION");
 });
 
-it("renders as nav element when specified", () => {
+it("renders as article element when specified", () => {
   render(
-    <TabsGroup as="nav" aria-label="Tabs navigation">
+    <TabsGroup as="article" aria-label="Tabs article">
       <TabList>
         <Tab value="tab1" labelText="Tab 1" />
       </TabList>
     </TabsGroup>
   );
 
-  const container = screen.getByRole("navigation", { name: "Tabs navigation" });
-  expect(container.tagName).toBe("NAV");
+  const container = screen.getByRole("article", { name: "Tabs article" });
+  expect(container.tagName).toBe("ARTICLE");
 });
 
 it("throws error when invalid children are provided", () => {

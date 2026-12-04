@@ -68,7 +68,7 @@ TabsGroup (Context Provider)
 - ✅ Automatic panel visibility
 - ✅ Custom styling support
 - ✅ Flexible composition
-- ✅ Polymorphic components (semantic HTML elements)
+- ✅ Choice of container element (`as`)
 
 ### Developer Experience
 
@@ -80,9 +80,11 @@ TabsGroup (Context Provider)
 
 ---
 
-## Polymorphic Components
+## Container Element
 
-The `TabsGroup` component supports polymorphism through the `as` prop, allowing you to render it as any HTML element or custom component. This enables better semantic HTML and accessibility.
+The `as` prop sets the element `TabsGroup` renders as its container. It accepts `div`, `section`, `article`, `aside` or `main`.
+
+The list is closed on purpose. A `TabsGroup` holds tab buttons and focusable panels, and HTML does not allow interactive content inside `a` or `button`. `nav` is left out too: tabs switch panels on the same page, they are not navigation links.
 
 ### Using Semantic Elements
 
@@ -95,16 +97,6 @@ The `TabsGroup` component supports polymorphism through the `as` prop, allowing 
   </TabList>
   <TabPanel value="home">Home content</TabPanel>
   <TabPanel value="about">About content</TabPanel>
-</TabsGroup>
-
-// Render as a <nav> element for navigation tabs
-<TabsGroup as="nav" aria-label="Main navigation" defaultActiveTab="products">
-  <TabList>
-    <Tab value="products" labelText="Products" />
-    <Tab value="services" labelText="Services" />
-  </TabList>
-  <TabPanel value="products">Products content</TabPanel>
-  <TabPanel value="services">Services content</TabPanel>
 </TabsGroup>
 
 // Render as an <article> element
