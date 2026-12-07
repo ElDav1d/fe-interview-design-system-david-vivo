@@ -21,7 +21,7 @@ const meta: Meta<typeof TabPanel> = {
     value: {
       control: "text",
       description:
-        "✅ REQUIRED in production. Connects TabPanel to Tab via TabsGroup context for automatic visibility.",
+        "REQUIRED in production. Connects TabPanel to Tab via TabsGroup context for automatic visibility.",
       table: {
         type: { summary: "string" },
       },
@@ -29,7 +29,7 @@ const meta: Meta<typeof TabPanel> = {
     isSelected: {
       control: "boolean",
       description:
-        "⚠️ Visibility control. Only used in standalone/testing mode. In production, TabsGroup context manages visibility automatically via value prop.",
+        "Visibility control. Only used in standalone/testing mode. In production, TabsGroup context manages visibility automatically via value prop.",
       table: {
         type: { summary: "boolean" },
         defaultValue: { summary: "false" },
@@ -90,7 +90,7 @@ export const WithStyles: Story = {
 };
 
 export const WithContext: Story = {
-  name: "✅ With TabsGroup Context (REQUIRED)",
+  name: "With TabsGroup Context (REQUIRED)",
   render: () => (
     <TabsGroup defaultActiveTab="overview" variant="pill">
       <TabPanel value="overview">
@@ -147,7 +147,7 @@ export const WithContext: Story = {
     docs: {
       description: {
         story:
-          "✅ This is the REQUIRED way to use TabPanel in production. TabPanel with value prop automatically reads activeTab from TabsGroup context and shows/hides itself. No manual isSelected management needed - the context handles it!",
+          "This is the REQUIRED way to use TabPanel in production. TabPanel with value prop automatically reads activeTab from TabsGroup context and shows/hides itself. No manual isSelected management needed - the context handles it!",
       },
     },
   },

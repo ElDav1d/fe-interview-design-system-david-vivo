@@ -424,9 +424,9 @@ export const WithBadges: Story = {
             <h3>Completed Tasks</h3>
             <p>All your tasks are complete! Great work!</p>
             <ul>
-              <li>✅ Design review - Completed</li>
-              <li>✅ Code review - Completed</li>
-              <li>✅ Documentation - Completed</li>
+              <li>Design review - Completed</li>
+              <li>Code review - Completed</li>
+              <li>Documentation - Completed</li>
             </ul>
           </div>
         </TabPanel>

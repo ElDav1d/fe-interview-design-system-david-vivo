@@ -196,7 +196,7 @@ export const WithCallback: Story = {
 };
 
 export const WithContext: Story = {
-  name: "✅ With TabsGroup Context (REQUIRED)",
+  name: "With TabsGroup Context (REQUIRED)",
   render: () => (
     <TabsGroup variant="pill" defaultActiveTab="tab2">
       <Tab value="tab1" labelText="Tab 1" />
@@ -208,7 +208,7 @@ export const WithContext: Story = {
     docs: {
       description: {
         story:
-          "✅ This is the REQUIRED way to use Tab in production. TabsGroup provides context for variant, selection state, and click handling. All tabs coordinate automatically.",
+          "This is the REQUIRED way to use Tab in production. TabsGroup provides context for variant, selection state, and click handling. All tabs coordinate automatically.",
       },
     },
   },
