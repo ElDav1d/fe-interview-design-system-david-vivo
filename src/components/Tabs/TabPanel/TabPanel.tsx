@@ -4,12 +4,12 @@ import { useTabsContext } from "../TabsGroup/context";
 /**
  * A tab panel that displays content associated with a tab.
  *
- * **⚠️ IMPORTANT:** This component REQUIRES TabsGroup context for automatic visibility in production.
+ * **IMPORTANT:** This component REQUIRES TabsGroup context for automatic visibility in production.
  * Standalone mode (without context) is ONLY supported for testing purposes.
  *
  * @component
  * @example
- * // ✅ REQUIRED
+ * // REQUIRED
  * <TabsGroup defaultActiveTab="overview">
  *   <TabList>
  *     <Tab value="overview" labelText="Overview" />
@@ -20,7 +20,7 @@ import { useTabsContext } from "../TabsGroup/context";
  * </TabsGroup>
  *
  * @example
- * // ⚠️ TESTING ONLY
+ * // TESTING ONLY
  * <TabPanel id="panel-1" isSelected={true}>
  *   Content (manual control)
  * </TabPanel>

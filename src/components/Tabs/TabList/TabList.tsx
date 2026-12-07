@@ -5,12 +5,12 @@ import "./TabList.scss";
 /**
  * A container for Tab components that manages keyboard navigation.
  *
- * **⚠️ IMPORTANT:**  TabList does NOT require TabsGroup context - it works independently.
+ * **IMPORTANT:**  TabList does NOT require TabsGroup context - it works independently.
  * However, it should be used within TabsGroup for complete tabs functionality.
  *
  * @component
  * @example
- * // ✅ Typical usage within TabsGroup
+ * // Typical usage within TabsGroup
  * <TabsGroup defaultActiveTab="tab1">
  *   <TabList>
  *     <Tab value="tab1" labelText="Tab 1" />
@@ -19,7 +19,7 @@ import "./TabList.scss";
  * </TabsGroup>
  *
  * @example
- * // ✅ Also works standalone (keyboard navigation only)
+ * // Also works standalone (keyboard navigation only)
  * <TabList>
  *   <Tab value="tab1" labelText="Tab 1" variant="pill" />
  * </TabList>

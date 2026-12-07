@@ -5,12 +5,12 @@ import "./Tab.scss";
 /**
  * A single tab element within a tabs interface.
  *
- * **⚠️ IMPORTANT:** This component REQUIRES TabsGroup context for full functionality in production.
+ * **IMPORTANT:** This component REQUIRES TabsGroup context for full functionality in production.
  * Standalone mode (without context) is ONLY supported for testing purposes.
  *
  * @component
  * @example
- * // ✅ REQUIRED
+ * // REQUIRED
  * <TabsGroup defaultActiveTab="overview">
  *   <TabList>
  *     <Tab value="overview" labelText="Overview" />
@@ -19,7 +19,7 @@ import "./Tab.scss";
  * </TabsGroup>
  *
  * @example
- * // ⚠️ TESTING ONLY
+ * // TESTING ONLY
  * <Tab
  *   value="overview"
  *   labelText="Overview"
