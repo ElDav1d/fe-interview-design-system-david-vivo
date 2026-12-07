@@ -4,7 +4,7 @@ A complete, accessible tabs system following WAI-ARIA guidelines.
 
 ---
 
-## ✅ Required Usage (Production)
+## Required Usage (Production)
 
 ```tsx
 import { TabsGroup, TabList, Tab, TabPanel } from "./components/Tabs";
@@ -54,29 +54,29 @@ TabsGroup (Context Provider)
 
 ### Accessibility
 
-- ✅ Full WAI-ARIA compliance
-- ✅ Keyboard navigation (Arrow keys, Home, End)
-- ✅ Screen reader support
-- ✅ Focus management
-- ✅ Proper ARIA attributes
+- Full WAI-ARIA compliance
+- Keyboard navigation (Arrow keys, Home, End)
+- Screen reader support
+- Focus management
+- Proper ARIA attributes
 
 ### Functionality
 
-- ✅ Uncontrolled mode (default)
-- ✅ Controlled mode (external state)
-- ✅ Multiple variants (pill, underline)
-- ✅ Automatic panel visibility
-- ✅ Custom styling support
-- ✅ Flexible composition
-- ✅ Choice of container element (`as`)
+- Uncontrolled mode (default)
+- Controlled mode (external state)
+- Multiple variants (pill, underline)
+- Automatic panel visibility
+- Custom styling support
+- Flexible composition
+- Choice of container element (`as`)
 
 ### Developer Experience
 
-- ✅ TypeScript support
-- ✅ Comprehensive tests
-- ✅ Clear documentation
-- ✅ Storybook examples
-- ✅ Minimal boilerplate
+- TypeScript support
+- Comprehensive tests
+- Clear documentation
+- Storybook examples
+- Minimal boilerplate
 
 ---
 
@@ -190,7 +190,7 @@ function ControlledTabs() {
 
 ## Best Practices
 
-### ✅ Do:
+### Do:
 
 - Use TabsGroup as the root container
 - Provide unique `value` props for Tab and TabPanel
@@ -198,7 +198,7 @@ function ControlledTabs() {
 - Use `value` + `onChange` for controlled mode
 - Keep TabList and TabPanel as direct children of TabsGroup
 
-### ❌ Don't:
+### Don't:
 
 - Use Tab or TabPanel without TabsGroup in production
 - Duplicate `value` props across tabs
@@ -220,7 +220,7 @@ function ControlledTabs() {
 For unit tests, components can work standalone with manual props:
 
 ```tsx
-// ⚠️ TESTING ONLY - Not for production use
+// TESTING ONLY - Not for production use
 <Tab
   value="tab1"
   labelText="Tab 1"
@@ -241,4 +241,4 @@ For unit tests, components can work standalone with manual props:
 - Verify accessibility attributes
 - Test edge cases
 
-**❌ Do NOT use in production code.**
+**Do NOT use in production code.**
